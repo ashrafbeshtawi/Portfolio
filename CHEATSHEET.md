@@ -48,7 +48,7 @@ Command reference. All `bin/console`, `composer` and `phpunit` commands run **in
 
 - `docker compose exec app sh -c 'vendor/bin/phpunit --testsuite unit && vendor/bin/phpunit --testsuite integration && vendor/bin/phpunit -c phpunit.e2e.xml'` — full pipeline
 - CI itself: `.github/workflows/ci.yaml` (PHP 8.4 + Postgres 18 service + Chrome)
-- Image publish: `.github/workflows/docker-publish.yaml` — pushes `ghcr.io/<repo>:latest` + `:sha-…` for `linux/amd64,linux/arm64` on every push to `main`/`master`
+- Image publish: `publish` job in `.github/workflows/ci.yaml` — runs only after the `tests` job passed, on pushes to the default branch; pushes `ghcr.io/<repo>:latest` + `:sha-…` for `linux/amd64,linux/arm64`
 
 ## Production container
 

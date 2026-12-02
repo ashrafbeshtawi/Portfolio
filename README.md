@@ -3,7 +3,6 @@
 > A database-driven personal portfolio with a built-in control panel. Symfony 7.4 · PostgreSQL 18 · Docker.
 
 [![CI](https://github.com/ashrafbeshtawi/Portfolio/actions/workflows/ci.yaml/badge.svg)](https://github.com/ashrafbeshtawi/Portfolio/actions/workflows/ci.yaml)
-[![Docker image](https://github.com/ashrafbeshtawi/Portfolio/actions/workflows/docker-publish.yaml/badge.svg)](https://github.com/ashrafbeshtawi/Portfolio/actions/workflows/docker-publish.yaml)
 ![PHP 8.4](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)
 ![Symfony 7.4](https://img.shields.io/badge/Symfony-7.4-000000?logo=symfony)
 ![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)
@@ -94,7 +93,7 @@ docker compose exec app vendor/bin/phpunit -c phpunit.e2e.xml        # E2E (Chro
 │   ├── Unit/             # Pure PHP tests
 │   ├── Integration/      # WebTestCase tests (transaction-isolated via DAMA)
 │   └── E2E/              # Panther + Chromium browser tests
-└── .github/workflows/    # ci.yaml (tests) · docker-publish.yaml (GHCR, multi-arch)
+└── .github/workflows/    # ci.yaml (tests, then GHCR multi-arch publish on the default branch)
 ```
 
 ## Conventions & contributing
