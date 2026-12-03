@@ -17,6 +17,12 @@ security:
             lazy: true
             provider: env_admin
             custom_authenticator: App\Security\EnvAdminAuthenticator
+            # Brute-force guard for /login: 5 failed attempts per username+IP
+            # (and 25 per IP) in a 15-minute window, then even the right
+            # password is refused until the window ends.
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
             logout:
                 path: app_logout
                 target: app_home

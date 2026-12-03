@@ -50,6 +50,37 @@ final class AdminSecurityTest extends AdminWebTestCase
         self::assertSelectorExists('.alert-error');
     }
 
+    public function testLoginIsThrottledAfterFiveFailedAttempts(): void
+    {
+        // A random documentation-range IP per run keeps this test's attempts
+        // away from the other tests (127.0.0.1) and from earlier runs, since
+        // the limiter state lives in the filesystem cache for 15 minutes.
+        $client = static::createClient([], ['REMOTE_ADDR' => \sprintf('203.0.113.%d', random_int(1, 254))]);
+
+        for ($attempt = 1; $attempt <= 5; ++$attempt) {
+            $client->request('GET', '/login');
+            $client->submitForm('Sign in', [
+                '_username' => self::ADMIN_USERNAME,
+                '_password' => 'wrong-'.$attempt,
+            ]);
+            self::assertResponseRedirects('/login');
+        }
+
+        // Sixth attempt: even the right password is refused.
+        $client->request('GET', '/login');
+        $client->submitForm('Sign in', [
+            '_username' => self::ADMIN_USERNAME,
+            '_password' => self::ADMIN_PASSWORD,
+        ]);
+
+        self::assertResponseRedirects('/login');
+        $client->followRedirect();
+        self::assertSelectorTextContains('.alert-error', 'Too many failed login attempts');
+
+        $client->request('GET', '/admin');
+        self::assertResponseRedirects('http://localhost/login');
+    }
+
     public function testLoginSucceedsWithEnvCredentials(): void
     {
         $client = static::createClient();
