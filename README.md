@@ -63,6 +63,13 @@ docker run -p 80:80 \
 On boot the container runs pending migrations, seeds the database if it is empty, and
 **refuses to start with a missing or default admin password**.
 
+Failed logins are throttled per client IP (5 per username and IP, 25 per IP in 15
+minutes). Behind a reverse proxy the image reads the client IP from
+`X-Forwarded-For` when the request comes from a private address
+(`SYMFONY_TRUSTED_PROXIES=private_ranges`, the image default). Set it to the proxy's
+IP or CIDR to narrow that, or to an empty value when the container is exposed
+directly.
+
 ## Running tests
 
 ```bash

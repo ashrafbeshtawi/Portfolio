@@ -3,9 +3,18 @@ set -e
 
 # Refuse to boot a production container with missing or default admin credentials.
 if [ "$APP_ENV" = "prod" ]; then
-    if [ -z "$ADMIN_USERNAME" ] || [ -z "$ADMIN_PASSWORD" ] || [ "$ADMIN_PASSWORD" = "admin" ]; then
+    if [ -z "$ADMIN_USERNAME" ] || [ -z "$ADMIN_PASSWORD" ]; then
         echo "ERROR: ADMIN_USERNAME and a non-default ADMIN_PASSWORD must be provided as environment variables in production." >&2
         exit 1
+    fi
+    case "$ADMIN_PASSWORD" in
+        admin|change-me|changeme)
+            echo "ERROR: ADMIN_PASSWORD is a known default (admin, change-me, changeme); set a real password in production." >&2
+            exit 1
+            ;;
+    esac
+    if [ "${#ADMIN_PASSWORD}" -lt 12 ]; then
+        echo "WARNING: ADMIN_PASSWORD is shorter than 12 characters; use a longer one." >&2
     fi
     if [ -z "$APP_SECRET" ]; then
         echo "WARNING: APP_SECRET is not set — sessions and CSRF tokens will use the insecure default." >&2
