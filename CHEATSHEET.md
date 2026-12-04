@@ -53,5 +53,7 @@ Command reference. All `bin/console`, `composer` and `phpunit` commands run **in
 ## Production container
 
 - Required env vars: `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `APP_SECRET` (see `.env.example`)
+- Optional: `SENTRY_DSN` — sends unhandled exceptions to GlitchTip; empty or unset = off
+- `bin/console sentry:test` — send a test event to the configured DSN
 - `docker run --rm -e APP_ENV=prod -e ADMIN_PASSWORD=admin ... portfolio:prod` — exits immediately: default password is rejected
 - Entrypoint order: wait for DB → migrations → seed-if-empty → cache warmup → nginx + php-fpm
