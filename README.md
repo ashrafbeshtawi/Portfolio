@@ -62,6 +62,9 @@ docker run -p 80:80 \
 On boot the container runs pending migrations, seeds the database if it is empty, and
 **refuses to start with a missing or default admin password**.
 
+Optional: set `SENTRY_DSN` to the DSN of a GlitchTip (or Sentry) project to receive
+unhandled exceptions there. Without it nothing is sent.
+
 ## Running tests
 
 ```bash
