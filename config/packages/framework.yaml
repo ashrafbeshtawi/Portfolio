@@ -9,6 +9,14 @@ framework:
     assets:
         version: '6'
 
+    # Behind a reverse proxy (Traefik in production) the TCP peer is the proxy,
+    # not the visitor. For the proxies listed in SYMFONY_TRUSTED_PROXIES the
+    # client IP is read from X-Forwarded-For, so login throttling counts per
+    # real visitor instead of treating everyone as one client. Empty = trust
+    # nobody; the prod image defaults to private_ranges (see Dockerfile).
+    trusted_proxies: '%env(default::SYMFONY_TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-for']
+
     #esi: true
     #fragments: true
 

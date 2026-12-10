@@ -40,8 +40,12 @@ ENV PANTHER_NO_SANDBOX=1 \
 
 FROM base AS prod
 
+# SYMFONY_TRUSTED_PROXIES: the image is meant to run behind a reverse proxy on
+# a Docker network, so X-Forwarded-For is trusted from private addresses only.
+# Set it to the proxy's IP/CIDR to narrow it, or to an empty value to trust nobody.
 ENV APP_ENV=prod \
-    APP_DEBUG=0
+    APP_DEBUG=0 \
+    SYMFONY_TRUSTED_PROXIES=private_ranges
 
 COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-dev --no-scripts --prefer-dist --no-progress --no-interaction

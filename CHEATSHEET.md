@@ -53,5 +53,6 @@ Command reference. All `bin/console`, `composer` and `phpunit` commands run **in
 ## Production container
 
 - Required env vars: `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `APP_SECRET` (see `.env.example`)
+- Optional: `SYMFONY_TRUSTED_PROXIES` (default `private_ranges`) — proxies whose `X-Forwarded-For` gives the client IP for login throttling; empty = trust nobody
 - `docker run --rm -e APP_ENV=prod -e ADMIN_PASSWORD=admin ... portfolio:prod` — exits immediately: default password is rejected
 - Entrypoint order: wait for DB → migrations → seed-if-empty → cache warmup → nginx + php-fpm
